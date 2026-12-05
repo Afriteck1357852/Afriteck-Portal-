@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08734f">
+<title>Afriteck | Empowering Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+--green:#08734f;
+--bright:#008c45;
+--black:#17272e;
+--white:#fff;
+--light:#f1f7f3;
+--grey:#666;
+--border:#e4ebe6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Roboto",Arial,Helvetica,sans-serif;background:var(--light);color:var(--black)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+#loader{position:fixed;inset:0;z-index:9999;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#loader img{width:190px;height:115px;object-fit:contain;margin-bottom:22px}
+.spinner{width:55px;height:55px;border:6px solid #dceee5;border-top-color:var(--bright);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#portalScreen{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;background:linear-gradient(140deg,#edf8f1,#fff)}
+.portal-box{background:white;width:100%;max-width:450px;padding:35px 25px;text-align:center;border-radius:15px;box-shadow:0 5px 25px #00000012}
+.portal-logo{width:190px;height:115px;object-fit:contain;margin-bottom:15px}
+
+.btn{border:0;border-radius:7px;padding:14px 19px;background:var(--green);color:white;font-weight:bold;display:inline-block;text-align:center}
+.btn:hover{background:#045b3e}
+.btn.white{background:white;color:var(--green);border:1px solid var(--green)}
+.btn.dark{background:var(--black)}
+.btn.full{width:100%;margin:7px 0}
+.btn.small{padding:9px 13px;font-size:13px}
+
+header{height:76px;background:white;position:fixed;z-index:1000;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:8px 18px;box-shadow:0 2px 9px #0000000b}
+.header-logo{width:150px;height:58px;object-fit:contain;object-position:left center}
+.header-actions{display:flex;align-items:center;gap:12px}
+.header-btn{border:0;background:transparent;color:var(--green);font-size:25px;padding:9px}
+.cart-count{background:#008c45;color:white;border-radius:50%;padding:3px 7px;font-size:11px;vertical-align:top}
+.menu-btn{width:65px;height:76px;margin-right:-18px;background:var(--green);border:0;color:white;font-size:32px}
+
+#menuPanel{position:fixed;top:76px;right:0;width:min(340px,90%);height:calc(100vh - 76px);background:white;z-index:999;box-shadow:-5px 5px 20px #0002;padding:18px;overflow-y:auto}
+.menu-title{color:var(--green);font-weight:bold;margin:8px 0 15px}
+.menu-link{display:block;width:100%;text-align:left;padding:14px;border:0;border-bottom:1px solid var(--border);background:white;color:var(--black);font-weight:600}
+.menu-link i{width:25px;color:var(--green)}
+.menu-link:hover{background:var(--light);color:var(--green)}
+
+#website{padding-top:76px;min-height:100vh}
+main{max-width:1050px;margin:auto;padding:25px 18px 50px}
+.page-title{text-align:center;font-size:27px;margin:25px 0}
+.panel{background:white;padding:23px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 12px #00000007}
+.muted{color:var(--grey);line-height:1.6}
+
+.slideshow{background:#fff;min-height:190px;border:1px solid var(--border);border-radius:13px;color:var(--black);padding:42px 12px 58px;position:relative;overflow:hidden;margin:15px 0 30px;box-shadow:0 3px 12px #00000007}
+.slide{display:none;width:100%;height:clamp(190px,34vw,360px);animation:fade .7s ease}
+.slide.active{display:block}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.update-label{position:absolute;z-index:2;top:12px;left:14px;font-size:12px;background:var(--green);color:white;padding:7px 13px;border-radius:20px;font-weight:bold;letter-spacing:.5px}
+.slide-controls{position:absolute;z-index:3;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:12px}
+.slide-control{display:inline-flex;align-items:center;justify-content:center;width:39px;height:39px;border:1px solid var(--border);border-radius:50%;color:var(--green);background:#fff;box-shadow:0 2px 8px #00000012;font-size:15px}
+.slide-control:hover{background:var(--green);color:#fff}
+@keyframes fade{from{opacity:.35}to{opacity:1}}
+
+.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.department{min-height:115px;background:white;border:1px solid var(--border);border-radius:12px;padding:20px;text-align:left;color:var(--black);font-weight:bold;box-shadow:0 3px 10px #00000006;display:flex;align-items:center;gap:18px}
+.department .dept-icon{display:flex;flex:0 0 58px;width:58px;height:58px;align-items:center;justify-content:center;border-radius:50%;background:#f5faf6;font-size:25px;color:#76ae48}
+.department:hover{border-color:var(--green);transform:translateY(-1px)}
+.service-row{padding:17px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.service-row:last-child{border-bottom:0}
+.service-name{font-weight:bold;line-height:1.5}
+.price{color:var(--green);font-weight:bold;white-space:nowrap}
+
+.field{margin-bottom:13px}
+.field label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #d6e0d9;border-radius:7px;padding:13px;background:white;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+.field textarea{min-height:100px;resize:vertical}
+.form-heading{color:var(--green);border-bottom:1px solid var(--border);padding-bottom:10px;margin:22px 0 15px}
+.note{padding:14px;background:#eff8f2;border-left:4px solid var(--green);line-height:1.6;margin:15px 0;font-size:14px}
+.status{padding:13px;background:#eaf7ed;border-radius:8px;color:#08734f;margin:12px 0;font-weight:bold}
+.empty{text-align:center;padding:25px;color:var(--grey)}
+
+.bank-logo{width:150px;height:70px;object-fit:contain;display:block;margin:0 auto 15px}
+.bank-details{background:#f5f8f5;padding:18px;border-radius:9px;line-height:2}
+
+.partners{overflow:hidden;background:white;padding:20px 0;margin-top:25px}
+.partner-track{display:flex;align-items:center;gap:55px;width:max-content;animation:movePartners 28s linear infinite}
+.partner-group{display:flex;align-items:center;gap:55px;padding-right:55px}
+.partner-track img{width:110px;height:65px;object-fit:contain}
+@keyframes movePartners{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.partners:hover .partner-track{animation-play-state:paused}
+
+#messageOverlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,39,32,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#messageOverlay.hidden{display:none!important}
+.message-card{width:100%;max-width:620px;background:#fff;border-radius:28px;padding:38px 40px 36px;text-align:center;box-shadow:0 18px 60px #0003;animation:messageAppear .22s ease-out}
+@keyframes messageAppear{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.message-icon{width:96px;height:96px;border-radius:50%;background:#eaf7ef;color:#08734f;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;font-size:43px}
+.message-title{font-size:30px;font-weight:700;color:#17272e;margin:0 0 18px}
+.message-text{font-size:23px;line-height:1.55;color:#666;margin:0 0 38px}
+.message-ok{width:100%;border:0;border-radius:13px;padding:19px 22px;background:#08734f;color:#fff;font-size:22px;font-weight:700}
+.message-ok:hover{background:#045b3e}
+
+footer{background:var(--black);color:white;padding:35px 22px}
+.footer-content{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px}
+.footer-logo{width:175px;height:100px;object-fit:contain;background:white;border-radius:8px}
+footer a{color:white;text-decoration:none}
+footer p{line-height:1.8;font-size:14px}
+.social-link{display:flex;align-items:center;gap:11px;margin:12px 0;font-size:14px}
+.social-link i{width:20px;font-size:19px;color:#9bd5b2}
+.copyright{text-align:center;border-top:1px solid #ffffff30;margin-top:25px;padding-top:20px;font-size:13px}
+
+#cookieBanner{position:fixed;bottom:0;left:0;right:0;z-index:2000;background:#17272e;color:white;text-align:center;padding:28px 18px 24px;box-shadow:0 -4px 15px #0002}
+.cookie-message{font-size:20px;margin:12px 0 24px}
+.cookie-buttons{max-width:290px;margin:auto;display:grid;gap:8px}
+.cookie-buttons button{background:#008c38;color:white;border:0;border-radius:9px;padding:17px;font-size:17px;font-weight:bold}
+#cookieSettings{max-width:450px;margin:15px auto 0;padding:15px;border:1px solid #ffffff35;border-radius:8px;text-align:left;line-height:2}
+.back-top{position:fixed;bottom:175px;right:18px;z-index:100;background:var(--black);color:white;border:0;width:52px;height:52px;border-radius:50%;font-size:25px}
+.slot-card{background:#f6faf7;padding:13px;margin:8px 0;border-radius:8px;border:1px solid var(--border);line-height:1.8;font-size:14px}
+
+@media(max-width:800px){.footer-content{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){
+.message-card{padding:30px 24px 28px;border-radius:24px}
+.message-icon{width:82px;height:82px;font-size:37px;margin-bottom:19px}
+.message-title{font-size:25px}
+.message-text{font-size:19px;margin-bottom:30px}
+.message-ok{font-size:19px;padding:16px}
+.footer-content{grid-template-columns:1fr}
+.service-grid{grid-template-columns:1fr;gap:14px}
+.department{font-size:15px}
+.service-row{align-items:flex-start}
+.service-name{font-size:14px}
+.page-title{font-size:24px}
+.header-logo{width:120px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+<div class="spinner"></div>
+<p style="color:#08734f;font-weight:bold">Loading Afriteck...</p>
+</div>
+
+<section id="portalScreen" class="hidden">
+<div class="portal-box">
+<img src="afriteck-logo.png" class="portal-logo" alt="Afriteck Logo">
+<h1>Welcome to Afriteck</h1>
+<p>Empowering Africa through business, education, employment and digital services.</p>
+<button class="btn full" onclick="enterSelf()">Self-Service Portal →</button>
+<button class="btn white full" onclick="showResellerLogin()">Reseller Portal →</button>
+</div>
+</section>
+
+<section id="loginScreen" class="hidden">
+<div class="panel" style="max-width:430px;margin:45px auto">
+<img src="afriteck-logo.png" class="portal-logo" alt="Afriteck Logo">
+<h2>Reseller Portal</h2>
+<form id="loginForm">
+<div class="field">
+<label>Reseller Number</label>
+<input id="resellerNumber" required autocomplete="off">
+</div>
+<div class="field">
+<label>Four-Digit PIN</label>
+<input id="resellerPin" type="password" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" required autocomplete="off">
+</div>
+<button class="btn full">Log In</button>
+</form>
+<button class="btn white full" onclick="forgotDetails()">Forgot PIN or Reseller Number?</button>
+<div id="forgotMessage" class="note hidden">
+To get your Reseller Number or PIN please contact the help desk or Administrator.
+</div>
+<button class="btn full" onclick="showResellerApplication()">Apply to Become a Reseller</button>
+<button class="btn dark full" onclick="backToPortal()">← Back</button>
+</div>
+</section>
+
+<div id="website" class="hidden">
+<header>
+<img src="afriteck-logo.png" class="header-logo" alt="Afriteck Logo">
+<div class="header-actions">
+<button class="header-btn" onclick="showPage('cart')" aria-label="Shopping cart">
+<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+<span class="cart-count" id="cartCount">0</span>
+</button>
+<button class="menu-btn" id="menuToggle" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</div>
+</header>
+
+<nav id="menuPanel" class="hidden">
+<div class="menu-title">AFRITECK MENU</div>
+<button class="menu-link" onclick="showPage('home')"><i class="fa-solid fa-house"></i> Home</button>
+<button class="menu-link" onclick="showPage('about')"><i class="fa-solid fa-circle-info"></i> About Us</button>
+<button class="menu-link" onclick="showPage('banking')"><i class="fa-solid fa-building-columns"></i> Banking Details</button>
+<button class="menu-link" onclick="showPage('howtopay')"><i class="fa-solid fa-credit-card"></i> How to Pay</button>
+<button class="menu-link" onclick="showPage('contact')"><i class="fa-solid fa-phone"></i> Contact Details</button>
+<button class="menu-link" onclick="showPage('issue')"><i class="fa-solid fa-flag"></i> Report an Issue</button>
+<button class="menu-link" onclick="showPage('complaint')"><i class="fa-solid fa-envelope"></i> Lodge a Complaint</button>
+<button class="menu-link" onclick="showPage('consultation')"><i class="fa-regular fa-calendar-check"></i> Book a Free Consultation</button>
+
+<div id="resellerMenu" class="hidden">
+<div class="menu-title">RESELLER OPTIONS</div>
+<button class="menu-link" onclick="showPage('calculator')"><i class="fa-solid fa-calculator"></i> 14% Calculator</button>
+<button class="menu-link" onclick="showPage('calculator50')"><i class="fa-solid fa-calculator"></i> 50% Calculator</button>
+<button class="menu-link" onclick="showPage('dashboard')"><i class="fa-solid fa-chart-line"></i> Reseller Dashboard</button>
+<button class="menu-link" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Log Out</button>
+</div>
+
+<button class="menu-link" onclick="backToPortal()">← Back to Portal Selection</button>
+</nav>
+
+<main id="mainContent"></main>
+
+<div class="partners">
+<div class="partner-track">
+<div class="partner-group">
+<img src="partner1.png" alt="Partner 1">
+<img src="partner2.png" alt="Partner 2">
+<img src="partner3.png" alt="Partner 3">
+<img src="partner4.png" alt="Partner 4">
+<img src="partner5.png" alt="Partner 5">
+<img src="partner6.png" alt="Partner 6">
+<img src="partner7.png" alt="Partner 7">
+</div>
+<div class="partner-group" aria-hidden="true">
+<img src="partner1.png" alt="">
+<img src="partner2.png" alt="">
+<img src="partner3.png" alt="">
+<img src="partner4.png" alt="">
+<img src="partner5.png" alt="">
+<img src="partner6.png" alt="">
+<img src="partner7.png" alt="">
+</div>
+</div>
+</div>
+
+<footer>
+<div class="footer-content">
+<div>
+<img src="afriteck-logo.png" class="footer-logo" alt="Afriteck Logo">
+<h2>AFRITECK</h2>
+<p>Empowering Africa.</p>
+<p>A South African business built to empower Africa through opportunities, business and digital services.</p>
+</div>
+<div>
+<h3>Contact Us</h3>
+<p>
+Help Desk: 076 356 7455<br>
+Services Support: 068 730 4016<br>
+WhatsApp: 084 218 0202<br>
+Hot Line: 082 578 5555
+</p>
+<p>
+bs.afriteck@gmail.com<br>
+cns.afriteck@gmail.com<br>
+admin.afriteck@gmail.com
+</p>
+</div>
+<div>
+<h3>Our Socials</h3>
+<a class="social-link" href="https://www.tiktok.com/@afriteck_za" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok"></i> TikTok: @afriteck_za</a>
+<a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook: Afriteck</a>
+<a class="social-link" href="https://www.instagram.com/afriteck1/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram: Afriteck1</a>
+<a class="social-link" href="https://wa.me/27842180202" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp: 084 218 0202</a>
+</div>
+<div>
+<h3>Our Address</h3>
+<p>Main Branch:<br>Sodwana Main Road, House No 0436,<br>Mbazwana, 3974</p>
+</div>
+</div>
+<div class="copyright">
+© <span id="year"></span> Afriteck. All Rights Reserved.<br>
+Empowering Africa.
+</div>
+</footer>
+</div>
+
+<button class="back-top hidden" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<div id="messageOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="messageTitle" aria-describedby="messageText">
+<div class="message-card">
+<div class="message-icon" id="messageIcon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
+<h2 class="message-title" id="messageTitle">Message</h2>
+<p class="message-text" id="messageText"></p>
+<button type="button" class="message-ok" onclick="closeMessage()">OK</button>
+</div>
+</div>
+
+<div id="cookieBanner" class="hidden">
+<div class="cookie-message">We use cookies to improve your experience.</div>
+<div class="cookie-buttons">
+<button onclick="manageCookies()">Manage</button>
+<button onclick="acceptCookies()">Accept</button>
+</div>
+<div id="cookieSettings" class="hidden">
+<strong>Cookie Preferences</strong><br>
+<label><input type="checkbox" checked disabled> Essential cookies</label><br>
+<label><input type="checkbox" id="analyticsCookies"> Analytics cookies</label><br>
+<label><input type="checkbox" id="preferenceCookies"> Preference cookies</label><br>
+<button class="btn full" onclick="saveCookieSettings()">Save My Preferences</button>
+</div>
+</div>
+
+<script>
+/* ============================================
+ AFRITECK RESELLER DATABASE
+============================================ */
+
+/*
+INDIVIDUAL RESELLER SLOTS
+100 individual slots.
+Change the name field to assign a reseller's name.
+Change the pin field to change that reseller's PIN.
+*/
+
+const INDIVIDUAL_RESELLERS = [
+{slot:1,number:"AF0260001K",name:"Siyabong Mthethwa",type:"Individual",status:"Active",pin:"1995"},
+{slot:2,number:"AF0260002K",name:"",type:"Individual",status:"Active",pin:"1002"},
+{slot:3,number:"AF0260003K",name:"",type:"Individual",status:"Active",pin:"1003"},
+{slot:4,number:"AF0260004K",name:"",type:"Individual",status:"Active",pin:"1004"},
+{slot:5,number:"AF0260005K",name:"",type:"Individual",status:"Active",pin:"1005"},
+{slot:6,number:"AF0260006K",name:"",type:"Individual",status:"Active",pin:"1006"},
+{slot:7,number:"AF0260007K",name:"",type:"Individual",status:"Active",pin:"1007"},
+{slot:8,number:"AF0260008K",name:"",type:"Individual",status:"Active",pin:"1008"},
+{slot:9,number:"AF0260009K",name:"",type:"Individual",status:"Active",pin:"1009"},
+{slot:10,number:"AF0260010K",name:"",type:"Individual",status:"Active",pin:"1010"},
+{slot:11,number:"AF0260011K",name:"",type:"Individual",status:"Active",pin:"1011"},
+{slot:12,number:"AF0260012K",name:"",type:"Individual",status:"Active",pin:"1012"},
+{slot:13,number:"AF0260013K",name:"",type:"Individual",status:"Active",pin:"1013"},
+{slot:14,number:"AF0260014K",name:"",type:"Individual",status:"Active",pin:"1014"},
+{slot:15,number:"AF0260015K",name:"",type:"Individual",status:"Active",pin:"1015"},
+{slot:16,number:"AF0260016K",name:"",type:"Individual",status:"Active",pin:"1016"},
+{slot:17,number:"AF0260017K",name:"",type:"Individual",status:"Active",pin:"1017"},
+{slot:18,number:"AF0260018K",name:"",type:"Individual",status:"Active",pin:"1018"},
+{slot:19,number:"AF0260019K",name:"",type:"Individual",status:"Active",pin:"1019"},
+{slot:20,number:"AF0260020K",name:"",type:"Individual",status:"Active",pin:"1020"},
+{slot:21,number:"AF0260021K",name:"",type:"Individual",status:"Active",pin:"1021"},
+{slot:22,number:"AF0260022K",name:"",type:"Individual",status:"Active",pin:"1022"},
+{slot:23,number:"AF0260023K",name:"",type:"Individual",status:"Active",pin:"1023"},
+{slot:24,number:"AF0260024K",name:"",type:"Individual",status:"Active",pin:"1024"},
+{slot:25,number:"AF0260025K",name:"",type:"Individual",status:"Active",pin:"1025"},
+{slot:26,number:"AF0260026K",name:"",type:"Individual",status:"Active",pin:"1026"},
+{slot:27,number:"AF0260027K",name:"",type:"Individual",status:"Active",pin:"1027"},
+{slot:28,number:"AF0260028K",name:"",type:"Individual",status:"Active",pin:"1028"},
+{slot:29,number:"AF0260029K",name:"",type:"Individual",status:"Active",pin:"1029"},
+{slot:30,number:"AF0260030K",name:"",type:"Individual",status:"Active",pin:"1030"},
+{slot:31,number:"AF0260031K",name:"",type:"Individual",status:"Active",pin:"1031"},
+{slot:32,number:"AF0260032K",name:"",type:"Individual",status:"Active",pin:"1032"},
+{slot:33,number:"AF0260033K",name:"",type:"Individual",status:"Active",pin:"1033"},
+{slot:34,number:"AF0260034K",name:"",type:"Individual",status:"Active",pin:"1034"},
+{slot:35,number:"AF0260035K",name:"",type:"Individual",status:"Active",pin:"1035"},
+{slot:36,number:"AF0260036K",name:"",type:"Individual",status:"Active",pin:"1036"},
+{slot:37,number:"AF0260037K",name:"",type:"Individual",status:"Active",pin:"1037"},
+{slot:38,number:"AF0260038K",name:"",type:"Individual",status:"Active",pin:"1038"},
+{slot:39,number:"AF0260039K",name:"",type:"Individual",status:"Active",pin:"1039"},
+{slot:40,number:"AF0260040K",name:"",type:"Individual",status:"Active",pin:"1040"},
+{slot:41,number:"AF0260041K",name:"",type:"Individual",status:"Active",pin:"1041"},
+{slot:42,number:"AF0260042K",name:"",type:"Individual",status:"Active",pin:"1042"},
+{slot:43,number:"AF0260043K",name:"",type:"Individual",status:"Active",pin:"1043"},
+{slot:44,number:"AF0260044K",name:"",type:"Individual",status:"Active",pin:"1044"},
+{slot:45,number:"AF0260045K",name:"",type:"Individual",status:"Active",pin:"1045"},
+{slot:46,number:"AF0260046K",name:"",type:"Individual",status:"Active",pin:"1046"},
+{slot:47,number:"AF0260047K",name:"",type:"Individual",status:"Active",pin:"1047"},
+{slot:48,number:"AF0260048K",name:"",type:"Individual",status:"Active",pin:"1048"},
+{slot:49,number:"AF0260049K",name:"",type:"Individual",status:"Active",pin:"1049"},
+{slot:50,number:"AF0260050K",name:"",type:"Individual",status:"Active",pin:"1050"},
+{slot:51,number:"AF0260051K",name:"",type:"Individual",status:"Active",pin:"1051"},
+{slot:52,number:"AF0260052K",name:"",type:"Individual",status:"Active",pin:"1052"},
+{slot:53,number:"AF0260053K",name:"",type:"Individual",status:"Active",pin:"1053"},
+{slot:54,number:"AF0260054K",name:"",type:"Individual",status:"Active",pin:"1054"},
+{slot:55,number:"AF0260055K",name:"",type:"Individual",status:"Active",pin:"1055"},
+{slot:56,number:"AF0260056K",name:"",type:"Individual",status:"Active",pin:"1056"},
+{slot:57,number:"AF0260057K",name:"",type:"Individual",status:"Active",pin:"1057"},
+{slot:58,number:"AF0260058K",name:"",type:"Individual",status:"Active",pin:"1058"},
+{slot:59,number:"AF0260059K",name:"",type:"Individual",status:"Active",pin:"1059"},
+{slot:60,number:"AF0260060K",name:"",type:"Individual",status:"Active",pin:"1060"},
+{slot:61,number:"AF0260061K",name:"",type:"Individual",status:"Active",pin:"1061"},
+{slot:62,number:"AF0260062K",name:"",type:"Individual",status:"Active",pin:"1062"},
+{slot:63,number:"AF0260063K",name:"",type:"Individual",status:"Active",pin:"1063"},
+{slot:64,number:"AF0260064K",name:"",type:"Individual",status:"Active",pin:"1064"},
+{slot:65,number:"AF0260065K",name:"",type:"Individual",status:"Active",pin:"1065"},
+{slot:66,number:"AF0260066K",name:"",type:"Individual",status:"Active",pin:"1066"},
+{slot:67,number:"AF0260067K",name:"",type:"Individual",status:"Active",pin:"1067"},
+{slot:68,number:"AF0260068K",name:"",type:"Individual",status:"Active",pin:"1068"},
+{slot:69,number:"AF0260069K",name:"",type:"Individual",status:"Active",pin:"1069"},
+{slot:70,number:"AF0260070K",name:"",type:"Individual",status:"Active",pin:"1070"},
+{slot:71,number:"AF0260071K",name:"",type:"Individual",status:"Active",pin:"1071"},
+{slot:72,number:"AF0260072K",name:"",type:"Individual",status:"Active",pin:"1072"},
+{slot:73,number:"AF0260073K",name:"",type:"Individual",status:"Active",pin:"1073"},
+{slot:74,number:"AF0260074K",name:"",type:"Individual",status:"Active",pin:"1074"},
+{slot:75,number:"AF0260075K",name:"",type:"Individual",status:"Active",pin:"1075"},
+{slot:76,number:"AF0260076K",name:"",type:"Individual",status:"Active",pin:"1076"},
+{slot:77,number:"AF0260077K",name:"",type:"Individual",status:"Active",pin:"1077"},
+{slot:78,number:"AF0260078K",name:"",type:"Individual",status:"Active",pin:"1078"},
+{slot:79,number:"AF0260079K",name:"",type:"Individual",status:"Active",pin:"1079"},
+{slot:80,number:"AF0260080K",name:"",type:"Individual",status:"Active",pin:"1080"},
+{slot:81,number:"AF0260081K",name:"",type:"Individual",status:"Active",pin:"1081"},
+{slot:82,number:"AF0260082K",name:"",type:"Individual",status:"Active",pin:"1082"},
+{slot:83,number:"AF0260083K",name:"",type:"Individual",status:"Active",pin:"1083"},
+{slot:84,number:"AF0260084K",name:"",type:"Individual",status:"Active",pin:"1084"},
+{slot:85,number:"AF0260085K",name:"",type:"Individual",status:"Active",pin:"1085"},
+{slot:86,number:"AF0260086K",name:"",type:"Individual",status:"Active",pin:"1086"},
+{slot:87,number:"AF0260087K",name:"",type:"Individual",status:"Active",pin:"1087"},
+{slot:88,number:"AF0260088K",name:"",type:"Individual",status:"Active",pin:"1088"},
+{slot:89,number:"AF0260089K",name:"",type:"Individual",status:"Active",pin:"1089"},
+{slot:90,number:"AF0260090K",name:"",type:"Individual",status:"Active",pin:"1090"},
+{slot:91,number:"AF0260091K",name:"",type:"Individual",status:"Active",pin:"1091"},
+{slot:92,number:"AF0260092K",name:"",type:"Individual",status:"Active",pin:"1092"},
+{slot:93,number:"AF0260093K",name:"",type:"Individual",status:"Active",pin:"1093"},
+{slot:94,number:"AF0260094K",name:"",type:"Individual",status:"Active",pin:"1094"},
+{slot:95,number:"AF0260095K",name:"",type:"Individual",status:"Active",pin:"1095"},
+{slot:96,number:"AF0260096K",name:"",type:"Individual",status:"Active",pin:"1096"},
+{slot:97,number:"AF0260097K",name:"",type:"Individual",status:"Active",pin:"1097"},
+{slot:98,number:"AF0260098K",name:"",type:"Individual",status:"Active",pin:"1098"},
+{slot:99,number:"AF0260099K",name:"",type:"Individual",status:"Active",pin:"1099"},
+{slot:100,number:"AF0260100K",name:"",type:"Individual",status:"Active",pin:"1100"}
+];
+
+/*
+CORPORATE RESELLER SLOTS
+65 corporate slots.
+Change the name field to assign a company or corporate reseller name.
+*/
+
+const CORPORATE_RESELLERS = [
+{slot:1,number:"AF0026001C",name:"",type:"Corporate",status:"Active",pin:"2001"},
+{slot:2,number:"AF0026002C",name:"",type:"Corporate",status:"Active",pin:"2002"},
+{slot:3,number:"AF0026003C",name:"",type:"Corporate",status:"Active",pin:"2003"},
+{slot:4,number:"AF0026004C",name:"",type:"Corporate",status:"Active",pin:"2004"},
+{slot:5,number:"AF0026005C",name:"",type:"Corporate",status:"Active",pin:"2005"},
+{slot:6,number:"AF0026006C",name:"",type:"Corporate",status:"Active",pin:"2006"},
+{slot:7,number:"AF0026007C",name:"",type:"Corporate",status:"Active",pin:"2007"},
+{slot:8,number:"AF0026008C",name:"",type:"Corporate",status:"Active",pin:"2008"},
+{slot:9,number:"AF0026009C",name:"",type:"Corporate",status:"Active",pin:"2009"},
+{slot:10,number:"AF0026010C",name:"",type:"Corporate",status:"Active",pin:"2010"},
+{slot:11,number:"AF0026011C",name:"",type:"Corporate",status:"Active",pin:"2011"},
+{slot:12,number:"AF0026012C",name:"",type:"Corporate",status:"Active",pin:"2012"},
+{slot:13,number:"AF0026013C",name:"",type:"Corporate",status:"Active",pin:"2013"},
+{slot:14,number:"AF0026014C",name:"",type:"Corporate",status:"Active",pin:"2014"},
+{slot:15,number:"AF0026015C",name:"",type:"Corporate",status:"Active",pin:"2015"},
+{slot:16,number:"AF0026016C",name:"",type:"Corporate",status:"Active",pin:"2016"},
+{slot:17,number:"AF0026017C",name:"",type:"Corporate",status:"Active",pin:"2017"},
+{slot:18,number:"AF0026018C",name:"",type:"Corporate",status:"Active",pin:"2018"},
+{slot:19,number:"AF0026019C",name:"",type:"Corporate",status:"Active",pin:"2019"},
+{slot:20,number:"AF0026020C",name:"",type:"Corporate",status:"Active",pin:"2020"},
+{slot:21,number:"AF0026021C",name:"",type:"Corporate",status:"Active",pin:"2021"},
+{slot:22,number:"AF0026022C",name:"",type:"Corporate",status:"Active",pin:"2022"},
+{slot:23,number:"AF0026023C",name:"",type:"Corporate",status:"Active",pin:"2023"},
+{slot:24,number:"AF0026024C",name:"",type:"Corporate",status:"Active",pin:"2024"},
+{slot:25,number:"AF0026025C",name:"",type:"Corporate",status:"Active",pin:"2025"},
+{slot:26,number:"AF0026026C",name:"",type:"Corporate",status:"Active",pin:"2026"},
+{slot:27,number:"AF0026027C",name:"",type:"Corporate",status:"Active",pin:"2027"},
+{slot:28,number:"AF0026028C",name:"",type:"Corporate",status:"Active",pin:"2028"},
+{slot:29,number:"AF0026029C",name:"",type:"Corporate",status:"Active",pin:"2029"},
+{slot:30,number:"AF0026030C",name:"",type:"Corporate",status:"Active",pin:"2030"},
+{slot:31,number:"AF0026031C",name:"",type:"Corporate",status:"Active",pin:"2031"},
+{slot:32,number:"AF0026032C",name:"",type:"Corporate",status:"Active",pin:"2032"},
+{slot:33,number:"AF0026033C",name:"",type:"Corporate",status:"Active",pin:"2033"},
+{slot:34,number:"AF0026034C",name:"",type:"Corporate",status:"Active",pin:"2034"},
+{slot:35,number:"AF0026035C",name:"",type:"Corporate",status:"Active",pin:"2035"},
+{slot:36,number:"AF0026036C",name:"",type:"Corporate",status:"Active",pin:"2036"},
+{slot:37,number:"AF0026037C",name:"",type:"Corporate",status:"Active",pin:"2037"},
+{slot:38,number:"AF0026038C",name:"",type:"Corporate",status:"Active",pin:"2038"},
+{slot:39,number:"AF0026039C",name:"",type:"Corporate",status:"Active",pin:"2039"},
+{slot:40,number:"AF0026040C",name:"",type:"Corporate",status:"Active",pin:"2040"},
+{slot:41,number:"AF0026041C",name:"",type:"Corporate",status:"Active",pin:"2041"},
+{slot:42,number:"AF0026042C",name:"",type:"Corporate",status:"Active",pin:"2042"},
+{slot:43,number:"AF0026043C",name:"",type:"Corporate",status:"Active",pin:"2043"},
+{slot:44,number:"AF0026044C",name:"",type:"Corporate",status:"Active",pin:"2044"},
+{slot:45,number:"AF0026045C",name:"",type:"Corporate",status:"Active",pin:"2045"},
+{slot:46,number:"AF0026046C",name:"",type:"Corporate",status:"Active",pin:"2046"},
+{slot:47,number:"AF0026047C",name:"",type:"Corporate",status:"Active",pin:"2047"},
+{slot:48,number:"AF0026048C",name:"",type:"Corporate",status:"Active",pin:"2048"},
+{slot:49,number:"AF0026049C",name:"",type:"Corporate",status:"Active",pin:"2049"},
+{slot:50,number:"AF0026050C",name:"",type:"Corporate",status:"Active",pin:"2050"},
+{slot:51,number:"AF0026051C",name:"",type:"Corporate",status:"Active",pin:"2051"},
+{slot:52,number:"AF0026052C",name:"",type:"Corporate",status:"Active",pin:"2052"},
+{slot:53,number:"AF0026053C",name:"",type:"Corporate",status:"Active",pin:"2053"},
+{slot:54,number:"AF0026054C",name:"",type:"Corporate",status:"Active",pin:"2054"},
+{slot:55,number:"AF0026055C",name:"",type:"Corporate",status:"Active",pin:"2055"},
+{slot:56,number:"AF0026056C",name:"",type:"Corporate",status:"Active",pin:"2056"},
+{slot:57,number:"AF0026057C",name:"",type:"Corporate",status:"Active",pin:"2057"},
+{slot:58,number:"AF0026058C",name:"",type:"Corporate",status:"Active",pin:"2058"},
+{slot:59,number:"AF0026059C",name:"",type:"Corporate",status:"Active",pin:"2059"},
+{slot:60,number:"AF0026060C",name:"",type:"Corporate",status:"Active",pin:"2060"},
+{slot:61,number:"AF0026061C",name:"",type:"Corporate",status:"Active",pin:"2061"},
+{slot:62,number:"AF0026062C",name:"",type:"Corporate",status:"Active",pin:"2062"},
+{slot:63,number:"AF0026063C",name:"",type:"Corporate",status:"Active",pin:"2063"},
+{slot:64,number:"AF0026064C",name:"",type:"Corporate",status:"Active",pin:"2064"},
+{slot:65,number:"AF0026065C",name:"",type:"Corporate",status:"Active",pin:"2065"}
+];
+
+/* SERVICES AND PRICES */
+const departments={
+"Business Services":[
+["Company Registration (Pty Ltd and NPC)",275,true],
+["Company Name Changes",350,true],
+["Change, Add or Remove Director",100,true],
+["Beneficiary Ownership",50,true],
+["File Annual Returns",150,true],
+["Change Company Address and Contact Details",35,true],
+["Company Deregistration and Company Re-instatement",300,true],
+["Tax Clearance (Company)",65,true],
+["Income Tax Number (Personal)",40,true],
+["Central Supplier Database - CSD",260,true],
+["Business / Company Profile",170,false],
+["Business Plan",340,false],
+["Supplier Business Proposal",85,false],
+["Business Proposal",80,false],
+["Business Cards",35,false],
+["Letterhead",35,false],
+["Tax Invoice",45,false]
+],
+"Graphic Design":[
+["Logo Design",85],
+["Post",65],
+["Pamphlet or Business Flyer",65],
+["Price List",50],
+["Product Sticker or Label Design",30],
+["Banner Design",70],
+["Invitation Card",65],
+["Invitation Letter",30],
+["Invitation Video",145],
+["Certificate Design",70],
+["Funeral Program",45]
+],
+"CV Services":[
+["Normal CV",40],
+["Modern CV",65]
+],
+"Education Applications":[
+["TVET College Applications - 10 Colleges",100],
+["Private College (Nursing, Varsity College)",550]
+],
+"Website and Application Development":[
+["Starter Website",300],
+["Access Website",450],
+["Premium Website",650]
+]
+};
+
+let currentPortal="Self-Service";
+let loggedReseller=null;
+let cart=[];
+let pendingApplication=null;
+let slideIndex=0;
+let slideTimer=null;
+let paused=false;
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeMessage();
+});
+
+document.getElementById("messageOverlay").addEventListener("click",e=>{
+if(e.target.id==="messageOverlay")closeMessage();
+});
+
+/* OPENING */
+window.addEventListener("load",()=>{
+setTimeout(()=>{
+document.getElementById("loader").classList.add("hidden");
+document.getElementById("portalScreen").classList.remove("hidden");
+const saved=localStorage.getItem("afriteckCookieChoice");
+if(!saved)document.getElementById("cookieBanner").classList.remove("hidden");
+},3000);
+document.getElementById("year").textContent=new Date().getFullYear();
+});
+
+/* PORTALS */
+function enterSelf(){
+currentPortal="Self-Service";
+loggedReseller=null;
+document.getElementById("portalScreen").classList.add("hidden");
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("website").classList.remove("hidden");
+document.getElementById("resellerMenu").classList.add("hidden");
+showPage("home");
+}
+
+function showResellerLogin(){
+document.getElementById("portalScreen").classList.add("hidden");
+document.getElementById("loginScreen").classList.remove("hidden");
+}
+
+function backToPortal(){
+document.getElementById("website").classList.add("hidden");
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("portalScreen").classList.remove("hidden");
+document.getElementById("menuPanel").classList.add("hidden");
+document.getElementById("menuToggle").textContent=" ☰";
+}
+
+function forgotDetails(){
+document.getElementById("forgotMessage").classList.remove("hidden");
+}
+
+/* RESELLER NUMBER NORMALIZATION */
+function normalizeResellerNumber(value){
+return String(value||"").replace(/\s+/g,"").toUpperCase();
+}
+
+function showMessage(type,title,message){
+const overlay=document.getElementById("messageOverlay");
+const icon=document.getElementById("messageIcon");
+if(!overlay||!icon)return;
+const success=type==="success";
+icon.innerHTML=success
+?'<i class="fa-solid fa-check" aria-hidden="true"></i>'
+:'<i class="fa-solid fa-circle-info" aria-hidden="true"></i>';
+document.getElementById("messageTitle").textContent=title;
+document.getElementById("messageText").textContent=message;
+overlay.classList.remove("hidden");
+const ok=overlay.querySelector(".message-ok");
+if(ok)ok.focus();
+}
+
+function closeMessage(){
+document.getElementById("messageOverlay").classList.add("hidden");
+}
+
+/* RESELLER LOGIN VALIDATION */
+document.getElementById("loginForm").addEventListener("submit",e=>{
+e.preventDefault();
+
+const number=normalizeResellerNumber(document.getElementById("resellerNumber").value);
+const pin=document.getElementById("resellerPin").value.trim();
+
+if(!/^[0-9]{4}$/.test(pin)){
+showMessage("error","Invalid PIN","Your PIN must contain exactly four digits.");
+return;
+}
+
+const allResellers=[...INDIVIDUAL_RESELLERS,...CORPORATE_RESELLERS];
+
+const reseller=allResellers.find(r=>
+normalizeResellerNumber(r.number)===number &&
+String(r.pin)===pin &&
+String(r.status).trim().toLowerCase()==="active"
+);
+
+if(!reseller){
+showMessage("error","Login Details Incorrect","The Reseller Number or PIN you entered is incorrect. Please check your details and try again.");
+return;
+}
+
+loggedReseller=reseller;
+currentPortal="Reseller";
+
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("website").classList.remove("hidden");
+document.getElementById("resellerMenu").classList.remove("hidden");
+
+showPage("home");
+
+showMessage(
+"success",
+"Login Successful",
+"Welcome, "+(reseller.name.trim()||reseller.type+" Reseller")+". You have logged in successfully."
+);
+});
+
+function logout(){
+loggedReseller=null;
+currentPortal="Self-Service";
+cart=[];
+updateCart();
+backToPortal();
+showMessage("success","Logged Out Successfully","You have successfully logged out of your Afriteck Reseller Portal.");
+}
+
+/* RESELLER APPLICATION ENTRY */
+function showResellerApplication(){
+document.getElementById("loginScreen").classList.add("hidden");
+document.getElementById("website").classList.remove("hidden");
+currentPortal="Application";
+showPage("resellerApplication");
+}
+
+/* MENU */
+function toggleMenu(){
+const menu=document.getElementById("menuPanel");
+menu.classList.toggle("hidden");
+document.getElementById("menuToggle").textContent=menu.classList.contains("hidden")?"☰":"×";
+}
+
+function backButton(destination="home"){
+return `<button class="btn white small" onclick="showPage('${destination}')">← Back</button>`;
+}
+
+/* PAGE NAVIGATION */
+function showPage(page){
+document.getElementById("menuPanel").classList.add("hidden");
+document.getElementById("menuToggle").textContent=" ☰";
+
+const main=document.getElementById("mainContent");
+document.getElementById("backTop").classList.remove("hidden");
+
+switch(page){
+case "home":renderHome(main);break;
+case "about":renderAbout(main);break;
+case "banking":renderBanking(main);break;
+case "howtopay":renderHowToPay(main);break;
+case "contact":renderContact(main);break;
+case "issue":renderIssue(main);break;
+case "complaint":renderComplaint(main);break;
+case "consultation":renderConsultation(main);break;
+case "calculator":renderCalculator(main);break;
+case "calculator50":renderCalculator50(main);break;
+case "dashboard":window.open("https://cnsafriteck-tech.github.io/database/","_blank");break;
+case "cart":renderCart(main);break;
+case "pay":renderPay(main);break;
+case "resellerApplication":renderResellerApplication(main);break;
+}
+window.scrollTo(0,0);
+}
+
+/* HOME PAGE */
+function renderHome(main){
+let welcome="";
+
+if(loggedReseller){
+const resellerName=loggedReseller.name.trim()||loggedReseller.type+" Reseller";
+
+welcome=`
+<div class="panel">
+<h2>Welcome, ${escapeHTML(resellerName)}</h2>
+<p>Reseller Number: <strong>${escapeHTML(loggedReseller.number)}</strong></p>
+<p>Reseller Type: <strong>${escapeHTML(loggedReseller.type)}</strong></p>
+<p>Status: <strong>${escapeHTML(loggedReseller.status)}</strong></p>
+</div>
+`;
+}
+
+main.innerHTML=`
+${welcome}
+<section class="slideshow" aria-label="Afriteck updates slideshow">
+<span class="update-label">UPDATE</span>
+<div class="slide active"><img src="update1.jpg" alt="Afriteck update picture 1"></div>
+<div class="slide"><img src="update2.jpg" alt="Afriteck update picture 2"></div>
+<div class="slide"><img src="update3.jpg" alt="Afriteck update picture 3"></div>
+<div class="slide"><img src="update4.jpg" alt="Afriteck update picture 4"></div>
+<div class="slide"><img src="update5.jpg" alt="Afriteck update picture 5"></div>
+<div class="slide-controls">
+<button class="slide-control" type="button" onclick="previousSlide()" aria-label="Previous slide" title="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
+<button class="slide-control" type="button" onclick="pauseSlides()" id="pauseBtn" aria-label="Pause slideshow" title="Pause slideshow"><i class="fa-solid fa-pause"></i></button>
+</div>
+</section>
+
+<h1 class="page-title">What We Can Do For You</h1>
+<div class="service-grid">
+<button class="department" onclick="openDepartment('Business Services')"><span class="dept-icon"><i class="fa-solid fa-briefcase"></i></span>Business Services</button>
+<button class="department" onclick="openDepartment('CV Services')"><span class="dept-icon"><i class="fa-solid fa-file-lines"></i></span>CV Services</button>
+<button class="department" onclick="openDepartment('Education Applications')"><span class="dept-icon"><i class="fa-solid fa-graduation-cap"></i></span>Education Applications</button>
+<button class="department" onclick="openDepartment('Graphic Design')"><span class="dept-icon"><i class="fa-solid fa-pen-ruler"></i></span>Graphic Design</button>
+<button class="department" onclick="openDepartment('Website and Application Development')"><span class="dept-icon"><i class="fa-solid fa-laptop-code"></i></span>Website and Application Development</button>
+</div>
+
+<div class="panel" style="margin-top:25px">
+<h2>Welcome to Afriteck</h2>
+<p class="muted">Your one-stop destination for business services, education applications, CV services, graphic design and website development.</p>
+<button class="btn full" onclick="showPage('about')">Learn More About Us</button>
+</div>
+`;
+
+slideIndex=0;
+paused=false;
+startSlides();
+}
+
+/* SLIDESHOW */
+function startSlides(){
+if(slideTimer)clearInterval(slideTimer);
+slideTimer=setInterval(()=>{
+if(!paused)changeSlide(1);
+},25000);
+}
+
+function changeSlide(direction){
+const slides=document.querySelectorAll("#mainContent .slide");
+if(!slides.length)return;
+slides[slideIndex]?.classList.remove("active");
+slideIndex=(slideIndex+direction+slides.length)%slides.length;
+slides[slideIndex].classList.add("active");
+}
+
+function previousSlide(){
+changeSlide(-1);
+if(slideTimer){clearInterval(slideTimer);startSlides()}
+}
+
+function pauseSlides(){
+paused=!paused;
+const button=document.getElementById("pauseBtn");
+if(!button)return;
+button.innerHTML=paused?'<i class="fa-solid fa-play"></i>':'<i class="fa-solid fa-pause"></i>';
+button.setAttribute("aria-label",paused?"Resume slideshow":"Pause slideshow");
+button.title=paused?"Resume slideshow":"Pause slideshow";
+}
+
+/* SERVICE DEPARTMENTS */
+function openDepartment(name){
+const main=document.getElementById("mainContent");
+const services=departments[name];
+
+let html=`${backButton()}<h1 class="page-title">${name}</h1><div class="panel"><p class="muted">Select the service you need and click Apply.</p>`;
+
+services.forEach((s,i)=>{
+html+=`
+<div class="service-row">
+<div>
+<div class="service-name">${i+1}. ${escapeHTML(s[0])}</div>
+<div class="price">R${Number(s[1]).toFixed(2)}${s[1]===150?"+":""}</div>
+</div>
+<button class="btn small" onclick="applyService('${encodeURIComponent(name)}',${i})">Apply</button>
+</div>`;
+});
+
+html+=`</div>`;
+main.innerHTML=html;
+window.scrollTo(0,0);
+}
+
+/* SERVICE APPLICATION */
+function applyService(deptEncoded,index){
+const dept=decodeURIComponent(deptEncoded);
+const service=departments[dept][index];
+const needsID=dept==="Business Services"&&service[2]===true;
+
+pendingApplication={department:dept,name:service[0],price:service[1]};
+
+document.getElementById("mainContent").innerHTML=`
+${backButton()}
+<h1 class="page-title">Apply for Service</h1>
+<div class="panel">
+<h2>${escapeHTML(service[0])}</h2>
+<p class="price">Application Fee: R${Number(service[1]).toFixed(2)}</p>
+<form id="serviceForm">
+<div class="field"><label>Name and Surname</label><input name="name" required></div>
+<div class="field"><label>Cellphone Number</label><input name="phone" type="tel" required></div>
+<div class="field"><label>WhatsApp Number</label><input name="whatsapp" type="tel" required></div>
+<div class="field"><label>Email Address</label><input name="email" type="email" required></div>
+${needsID?`<div class="field"><label>ID Number (13 digits)</label><input name="idnumber" inputmode="numeric" pattern="[0-9]{13}" maxlength="13" required></div>`:""}
+<div class="field"><label>Additional Information (Optional)</label><textarea name="details"></textarea></div>
+<button class="btn full">Submit Application</button>
+</form>
+<div id="applicationSuccess" class="hidden">
+<div class="status">Thank you for your Application. One of our consultants will contact you shortly.</div>
+<button class="btn full" onclick="continueApplication()">Continue with Application</button>
+</div>
+</div>`;
+
+document.getElementById("serviceForm").addEventListener("submit",e=>{
+e.preventDefault();
+const data=Object.fromEntries(new FormData(e.target).entries());
+pendingApplication.data=data;
+e.target.classList.add("hidden");
+document.getElementById("applicationSuccess").classList.remove("hidden");
+});
+}
+
+function continueApplication(){
+if(!pendingApplication)return;
+cart.push(pendingApplication);
+pendingApplication=null;
+updateCart();
+showPage("cart");
+}
+
+/* SHOPPING CART */
+function updateCart(){
+document.getElementById("cartCount").textContent=cart.length;
+}
+
+function renderCart(main){
+const total=cart.reduce((sum,item)=>sum+Number(item.price),0);
+
+main.innerHTML=`
+<h1 class="page-title">Shopping Cart</h1>
+<div class="panel">
+${cart.length?cart.map((item,i)=>`
+<div class="service-row">
+<div><strong>${escapeHTML(item.name)}</strong><br><small>${escapeHTML(item.department)}</small><br><span class="price">R${Number(item.price).toFixed(2)}</span></div>
+<button class="btn small dark" onclick="removeCartItem(${i})">Remove</button>
+</div>`).join(""):`<div class="empty">Your cart is currently empty.</div>`}
+<h2>Total Amount: <span class="price">R${total.toFixed(2)}</span></h2>
+<div class="note">
+Please submit your Application before you pay. If you submitted your Application please come back to Cart and click Pay Now.
+<br><br><strong>Important:</strong> If you pay less than the required amount we can't process your Application.
+<br><br>If you pay, please use your Cellphone Number as reference. You can send proof of payment to our WhatsApp 084 218 0202.
+</div>
+<button class="btn full" id="continueCart">Continue</button>
+<div id="cartOptions" class="hidden">
+<button class="btn full" onclick="submitCart()">Submit Application</button>
+<button class="btn white full" onclick="showPage('pay')">Pay Now</button>
+</div>
+</div>`;
+
+document.getElementById("continueCart").onclick=()=>{
+document.getElementById("cartOptions").classList.remove("hidden");
+document.getElementById("continueCart").classList.add("hidden");
+};
+}
+
+function removeCartItem(index){
+cart.splice(index,1);
+updateCart();
+renderCart(document.getElementById("mainContent"));
+}
+
+function submitCart(){
+if(!cart.length){
+showMessage("error","Your Cart Is Empty","Please add a service to your cart before continuing.");
+return;
+}
+
+const message="AFRITECK APPLICATIONS\n\n"+
+cart.map(item=>item.name+" - R"+item.price+"\n"+JSON.stringify(item.data||{})).join("\n\n")+
+"\n\nTotal: R"+cart.reduce((s,x)=>s+Number(x.price),0).toFixed(2);
+
+whatsapp(message);
+}
+
+/* PAYMENT OPTIONS */
+function renderPay(main){
+main.innerHTML=`
+${backButton("cart")}
+<h1 class="page-title">Choose Payment Method</h1>
+<div class="panel">
+<button class="btn full" onclick="showPage('banking')">Pay With EFT / Banking Details</button>
+<button class="btn white full" onclick="window.open('https://pay.yoco.com/afriteck','_blank')">Pay With Card</button>
+</div>`;
+}
+
+/* BANKING DETAILS */
+function renderBanking(main){
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">Banking Details</h1>
+<div class="panel">
+<img src="capitec-bank-logo.png" class="bank-logo" alt="Capitec Bank Logo">
+<div class="bank-details">
+<strong>Recipient Name:</strong> Afriteck<br>
+<strong>Bank Name:</strong> Capitec Business<br>
+<strong>Account Number:</strong> 1055662855<br>
+<strong>Branch Code:</strong> 450105<br>
+<strong>Reference:</strong> Use your cell number as reference.
+</div>
+<button class="btn full" onclick="copyBankDetails()"><i class="fa-regular fa-copy"></i> Copy Banking Details</button>
+<div class="note">Please ensure that you pay the full amount and use your cellphone number as your payment reference.</div>
+<button class="btn white full" onclick="window.open('https://wa.me/27842180202','_blank')">Send Proof of Payment</button>
+</div>`;
+}
+
+function copyBankDetails(){
+const details="Recipient Name: Afriteck\nBank Name: Capitec Business\nAccount Number: 1055662855\nBranch Code: 450105\nReference: Your cellphone number";
+navigator.clipboard.writeText(details)
+.then(()=>showMessage("success","Banking Details Copied","Afriteck banking details have been copied successfully."))
+.catch(()=>showMessage("error","Copy Not Available",details));
+}
+
+/* HOW TO PAY */
+function renderHowToPay(main){
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">How To Pay</h1>
+<div class="panel">
+<h3>Step 1</h3><p>Submit Your Application First. Do not pay before you apply.</p>
+<h3>Step 2</h3><p>Come back and click Pay Now.</p>
+<h3>Step 3</h3><p>Choose Pay With Card OR Pay With Banking Details / EFT.</p>
+<div class="note"><strong>Important:</strong> Use Your Cellphone Number As Reference. We cannot process without full payment.</div>
+<button class="btn full" onclick="showPage('cart')">Go to Cart</button>
+</div>`;
+}
+
+/* ABOUT US */
+function renderAbout(main){
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">About Afriteck</h1>
+<div class="panel">
+<h2>Who We Are</h2>
+<p>Afriteck is a South African business built to empower Africa. We believe talent is everywhere, but opportunity is not. We help people start, grow, find work, and build a better future.</p>
+<h2>What We Do</h2>
+<ol><li>Business Services</li><li>Education & College Applications</li><li>Digital & Graphic Design</li><li>CV & Job Services</li><li>Reseller & Self-Service Portal</li></ol>
+<h2>Our Purpose</h2>
+<p>We help youth get accepted into colleges, start businesses, find jobs, learn, earn and grow.</p>
+<h2>Why Choose Afriteck?</h2>
+<ul><li>Professional and trusted</li><li>Affordable</li><li>We teach, guide, support</li><li>One place for business, education, jobs, digital</li></ul>
+<h2>Afriteck - Empowering Africa</h2>
+</div>`;
+}
+
+/* CONTACT DETAILS */
+function renderContact(main){
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">Contact Details</h1>
+<div class="panel">
+<p><strong>Help Desk / Admin:</strong> 076 356 7455</p>
+<p><strong>Services Support:</strong> 068 730 4016</p>
+<p><strong>WhatsApp:</strong> 084 218 0202</p>
+<p><strong>Hot Line:</strong> 082 578 5555</p>
+<p>bs.afriteck@gmail.com</p>
+<p>cns.afriteck@gmail.com</p>
+<p>Admin: admin.afriteck@gmail.com</p>
+<hr>
+<h3>Main Branch</h3>
+<p>Sodwana Main Road, House No 0436, Mbazwana, 3974</p>
+<button class="btn full" onclick="window.open('https://wa.me/27842180202','_blank')">Contact Us on WhatsApp</button>
+</div>`;
+}
+
+/* REPORTS AND FORMS */
+function simpleForm(title,fields,main,subject){
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">${title}</h1>
+<div class="panel">
+<form id="simpleForm">
+${fields.map(f=>`
+<div class="field">
+<label>${f.label}</label>
+${f.options?`<select name="${f.name}" required><option value="">Select an option</option>${f.options.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input name="${f.name}" type="${f.type||"text"}" required>`}
+</div>`).join("")}
+<button class="btn full">Submit</button>
+</form>
+</div>`;
+
+document.getElementById("simpleForm").addEventListener("submit",e=>{
+e.preventDefault();
+const data=Object.fromEntries(new FormData(e.target).entries());
+whatsapp("AFRITECK - "+subject+"\n\n"+Object.entries(data).map(([k,v])=>k+": "+v).join("\n"));
+showMessage("success","Details Ready","Your details are ready to be sent to Afriteck on WhatsApp.");
+});
+}
+
+function renderIssue(main){
+simpleForm("Report an Issue",[
+{name:"name",label:"Name and Surname"},
+{name:"problem",label:"What is the problem about?",options:["Payment Problem","Application Delay","Wrong Information","Staff or services problem","Website or Technical problem"]}
+],main,"ISSUE REPORT");
+}
+
+function renderComplaint(main){
+simpleForm("Lodge a Complaint",[
+{name:"name",label:"Name and Surname"},
+{name:"phone",label:"Cellphone Number"},
+{name:"service",label:"Which service was it?",options:["Business services","College Applications","Graphic design","Website services","CV or Jobs","Payments"]}
+],main,"COMPLAINT");
+}
+
+function renderConsultation(main){
+simpleForm("Book a Free Consultation",[
+{name:"name",label:"Name and Surname"},
+{name:"help",label:"What do you need help with?",options:["Starting a Business","Colleges Applications","CV or Finding a job","Graphic design","Website","Become a Reseller","Other"]}
+],main,"FREE CONSULTATION");
+}
+
+/* 14% RESELLER CALCULATOR */
+function renderCalculator(main){
+if(!loggedReseller){
+showMessage("error","Reseller Access Required","This feature is available to registered resellers only. Please log in to continue.");
+showPage("home");
+return;
+}
+
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">14% Calculator</h1>
+<div class="panel">
+<p>Enter an amount to calculate 14%.</p>
+<div class="field">
+<label>Enter Amount (R)</label>
+<input type="number" min="0" id="calcAmount" placeholder="Enter price" oninput="calculate14()">
+</div>
+<div class="status">14% Result: R<span id="calcResult">0.00</span></div>
+</div>`;
+}
+
+function calculate14(){
+const input=document.getElementById("calcAmount");
+const result=document.getElementById("calcResult");
+if(!input||!result)return;
+const amount=Math.max(0,Number(input.value)||0);
+result.textContent=(amount*.14).toFixed(2);
+}
+
+/* 50% RESELLER CALCULATOR */
+function renderCalculator50(main){
+if(!loggedReseller){
+showMessage("error","Reseller Access Required","This feature is available to registered resellers only. Please log in to continue.");
+showPage("home");
+return;
+}
+
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">50% Calculator</h1>
+<div class="panel">
+<p>Enter an amount to calculate 50%.</p>
+<div class="field">
+<label>Enter Amount (R)</label>
+<input type="number" min="0" id="calcAmount50" placeholder="Enter price" oninput="calculate50()">
+</div>
+<div class="status">50% Result: R<span id="calcResult50">0.00</span></div>
+</div>`;
+}
+
+function calculate50(){
+const input=document.getElementById("calcAmount50");
+const result=document.getElementById("calcResult50");
+if(!input||!result)return;
+const amount=Math.max(0,Number(input.value)||0);
+result.textContent=(amount*.50).toFixed(2);
+}
+
+/* RESELLER APPLICATION */
+function renderResellerApplication(main){
+main.innerHTML=`
+${backButton()}
+<h1 class="page-title">Apply to Become a Reseller</h1>
+<div class="panel">
+<form id="resellerApplyForm">
+<div class="field">
+<label>Reseller Type</label>
+<select id="resellerType" name="resellerType" required onchange="renderResellerFields()">
+<option value="">Choose Reseller Type</option>
+<option>Individual</option>
+<option>Corporate</option>
+</select>
+</div>
+<div id="resellerFields"></div>
+</form>
+</div>`;
+}
+
+function renderResellerFields(){
+const type=document.getElementById("resellerType").value;
+const box=document.getElementById("resellerFields");
+if(!type){box.innerHTML="";return;}
+
+const individual=type==="Individual";
+
+let fields=individual?`
+<h3 class="form-heading">Personal Information</h3>
+${field("Full Name","fullName")}
+${field("Surname","surname")}
+${selectField("Gender","gender",["Male","Female","Other"])}
+${field("Age","age","number")}
+${field("Country","country")}
+${field("Full Residential Address","address")}
+${field("Postal Code","postal")}
+${field("Phone Number","phone","tel")}
+${field("WhatsApp Number","whatsapp","tel")}
+${field("Email Address","email","email")}
+`:`
+<h3 class="form-heading">Company Information</h3>
+${field("Company Name","companyName")}
+${selectField("Is your company registered?","registered",["Yes","No"])}
+<div id="registrationField"></div>
+${field("Company Type / Nature of Business","companyType")}
+${field("Country","country")}
+${field("Province","province")}
+${field("City","city")}
+${field("Physical or Postal Address","address")}
+${field("Postal Code","postal")}
+${field("Email","email","email")}
+${field("Business Phone","businessPhone","tel")}
+${field("Contact Person Name","contactName")}
+${field("Contact Person Phone Number","contactPhone","tel")}
+${field("Contact Person Position","contactPosition")}
+${field("Contact Person Email","contactEmail","email")}
+`;
+
+box.innerHTML=fields+`
+<h3 class="form-heading">Payments Information</h3>
+<img src="capitec-bank-logo.png" class="bank-logo" alt="Bank Logo">
+${field("Account Holder","accountHolder")}
+${selectField("Bank Name","bank",["First National Bank","Capitec Bank","Nedbank","Absa","Standard Bank","African Bank","Tymebank"])}
+${field("Account Number","accountNumber")}
+${field("Branch Code","branchCode")}
+${selectField("Account Type","accountType",["Savings","Cheque","Current","Transmission"])}
+<button class="btn full">Submit Application</button>`;
+
+if(!individual){
+document.querySelector('[name="registered"]').addEventListener("change",e=>{
+document.getElementById("registrationField").innerHTML=e.target.value==="Yes"?field("Registration Number","registrationNumber"):"";
+});
+}
+
+document.getElementById("resellerApplyForm").onsubmit=e=>{
+e.preventDefault();
+const data=Object.fromEntries(new FormData(e.target).entries());
+whatsapp("AFRITECK RESELLER APPLICATION\n\n"+Object.entries(data).map(([k,v])=>k+": "+v).join("\n"));
+showMessage("success","Application Ready","Your reseller application is ready to be submitted to Afriteck via WhatsApp.");
+};
+}
+
+function field(label,name,type="text"){
+return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" required></div>`;
+}
+
+function selectField(label,name,options){
+return `<div class="field"><label>${label}</label><select name="${name}" required><option value="">Select</option>${options.map(o=>`<option>${o}</option>`).join("")}</select></div>`;
+}
+
+/* WHATSAPP SUBMISSION */
+function whatsapp(message){
+const url="https://wa.me/27842180202?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+
+/* COOKIE MANAGEMENT */
+function manageCookies(){
+document.getElementById("cookieSettings").classList.toggle("hidden");
+}
+
+function acceptCookies(){
+localStorage.setItem("afriteckCookieChoice","accepted");
+document.getElementById("cookieBanner").classList.add("hidden");
+}
+
+function saveCookieSettings(){
+const settings={
+essential:true,
+analytics:document.getElementById("analyticsCookies").checked,
+preferences:document.getElementById("preferenceCookies").checked
+};
+localStorage.setItem("afriteckCookieChoice",JSON.stringify(settings));
+document.getElementById("cookieBanner").classList.add("hidden");
+}
+
+/* HTML TEXT SAFETY */
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+</script>
+</body>
+</html>
+{
